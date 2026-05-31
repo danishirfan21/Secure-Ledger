@@ -1,0 +1,19 @@
+package com.danish.secureledger.transfer;
+
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotNull;
+
+import java.math.BigDecimal;
+
+public record TransferRequest(
+        @NotNull(message = "sourceWalletId is required")
+        Long sourceWalletId,
+
+        @NotNull(message = "destinationWalletId is required")
+        Long destinationWalletId,
+
+        @NotNull(message = "amount is required")
+        @DecimalMin(value = "0.01", message = "amount must be greater than zero")
+        BigDecimal amount
+) {
+}

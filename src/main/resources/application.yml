@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: secureledger-api
+  cache:
+    type: redis
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: ${SPRING_RABBITMQ_PORT:5672}
+    username: ${SPRING_RABBITMQ_USERNAME:guest}
+    password: ${SPRING_RABBITMQ_PASSWORD:guest}
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/secureledger?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${SPRING_DATASOURCE_USERNAME:secureledger}
+    password: ${SPRING_DATASOURCE_PASSWORD:secureledger}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  security:
+    demo-user:
+      username: ${APP_SECURITY_DEMO_USER_USERNAME:demo-user}
+      password: ${APP_SECURITY_DEMO_USER_PASSWORD:demo-password}
+    jwt:
+      secret: ${APP_SECURITY_JWT_SECRET:change-this-demo-secret-key-at-least-32-characters-long}
+      expiration-seconds: ${APP_SECURITY_JWT_EXPIRATION_SECONDS:3600}
+
+  messaging:
+    rabbitmq:
+      enabled: ${APP_MESSAGING_RABBITMQ_ENABLED:true}

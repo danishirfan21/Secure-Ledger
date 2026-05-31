@@ -1,0 +1,26 @@
+spring:
+  cache:
+    type: simple
+  datasource:
+    url: jdbc:h2:mem:secureledger_test;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+
+app:
+  security:
+    demo-user:
+      username: demo-user
+      password: demo-password
+    jwt:
+      secret: change-this-demo-secret-key-at-least-32-characters-long
+      expiration-seconds: 3600
+  messaging:
+    rabbitmq:
+      enabled: false

@@ -1,0 +1,8 @@
+target
+.git
+.gitignore
+README.md
+*.zip
+.idea
+.vscode
+.DS_Store
